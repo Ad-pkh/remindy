@@ -1,0 +1,20 @@
+import {TimerModel, StopwatchModel, formatDuration} from '../lib/timer-model.js';
+function assert(value, message) { if (!value) throw new Error(message); }
+let now = 1000;
+const timer = new TimerModel(() => now);
+assert(!timer.start(0), 'reject zero duration');
+assert(timer.start(60000), 'start timer');
+now += 20000; timer.tick(); timer.pause();
+assert(timer.remaining === 40000, 'pause retains remaining time');
+now += 200000; assert(timer.resume(), 'resume timer');
+now += 40000;
+assert(timer.tick() && !timer.running, 'timer finishes');
+assert(!timer.tick(), 'timer finishes only once');
+const watch = new StopwatchModel(() => now);
+watch.start(); now += 2300; watch.pause();
+assert(watch.value() === 2300, 'stopwatch elapsed');
+now += 3000; watch.start(); now += 1000;
+assert(watch.value() === 3300, 'stopwatch resumes');
+watch.reset(); assert(watch.value() === 0 && !watch.running, 'stopwatch resets');
+assert(formatDuration(3661000) === '01:01:01', 'format duration');
+print('Timer and stopwatch checks passed');

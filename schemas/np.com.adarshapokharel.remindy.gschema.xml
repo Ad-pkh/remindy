@@ -1,0 +1,10 @@
+<schemalist>
+  <schema id="np.com.adarshapokharel.remindy" path="/np/com/adarshapokharel/remindy/">
+    <key name="remindy-toggle" type="as"><default>[]</default><summary>Open reminders</summary><description>User-selected global shortcut.</description></key>
+    <key name="notifications-enabled" type="b"><default>true</default><summary>Enable reminder notifications</summary><description>Notify for due reminders.</description></key>
+    <key name="clipboard-suggestions" type="b"><default>true</default><summary>Suggest reminders from clipboard</summary><description>Suggest drafts from newly copied text containing remind or reminder.</description></key>
+    <key name="focus-minutes" type="i"><default>25</default><range min="1" max="180"/><summary>Focus timer minutes</summary></key>
+    <key name="short-break-minutes" type="i"><default>5</default><range min="1" max="180"/><summary>Short break minutes</summary></key>
+    <key name="long-break-minutes" type="i"><default>15</default><range min="1" max="180"/><summary>Long break minutes</summary></key>
+  </schema>
+</schemalist>

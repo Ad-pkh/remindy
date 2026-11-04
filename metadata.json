@@ -1,0 +1,9 @@
+{
+  "uuid": "remindy@adarshapokharel.com.np",
+  "name": "Remindy",
+  "description": "Local reminders, countdown and stopwatch. Reads newly copied text for \u201cremind\u201d suggestions; review before saving, or turn suggestions off in settings.",
+  "shell-version": [
+    "46"
+  ],
+  "settings-schema": "np.com.adarshapokharel.remindy"
+}

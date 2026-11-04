@@ -1,0 +1,14 @@
+# Generated build and test artifacts
+dist/
+__pycache__/
+*.py[cod]
+*.log
+schemas/gschemas.compiled
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.agents/
+.codex/

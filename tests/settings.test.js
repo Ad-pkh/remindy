@@ -1,0 +1,11 @@
+import Gtk from 'gi://Gtk?version=4.0';
+import Gio from 'gi://Gio';
+Gtk.init();
+const source = Gio.SettingsSchemaSource.new_from_directory('schemas', Gio.SettingsSchemaSource.get_default(), false);
+const settings = new Gio.Settings({settings_schema: source.lookup('np.com.adarshapokharel.remindy', false)});
+const spin = Gtk.SpinButton.new_with_range(1, 180, 1);
+settings.bind('focus-minutes', spin, 'value', Gio.SettingsBindFlags.DEFAULT);
+if (spin.get_value_as_int() !== 25) throw new Error('Preset default was not loaded');
+spin.set_value(42);
+if (settings.get_int('focus-minutes') !== 42) throw new Error('Preset value did not save');
+print('Preset settings checks passed');

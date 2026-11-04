@@ -1,0 +1,21 @@
+.reminder-content { width: 640px; spacing: 8px; }
+.reminder-actions { spacing: 6px; }
+.reminder-time { width: 100px; }
+.reminder-status { color: #aaa; }
+.reminder-scroll { max-height: 360px; }
+.reminder-row { padding: 8px; spacing: 6px; border-radius: 8px; }
+.reminder-row-scheduled { background-color: #254461; border-left: 4px solid #82b9ff; }
+.reminder-scheduled-text { color: #ffffff; }
+.reminder-badge { padding-left: 4px; }
+.reminder-heading { font-weight: bold; padding-top: 8px; }
+.reminder-date-picker { spacing: 6px; }
+.reminder-timers { spacing: 6px; }
+
+.reminder-panel-timer { padding-left: 6px; }
+
+.reminder-field-label { font-weight: bold; }
+.reminder-hint { color: #bdbdbd; }
+
+.reminder-clipboard-suggestion { background-color: #334459; border-radius: 8px; padding: 8px; spacing: 6px; color: #ffffff; }
+.reminder-today { background-color: #303d50; border-radius: 8px; padding: 8px 12px; spacing: 3px; }
+.reminder-today-text { color: #ffffff; }
