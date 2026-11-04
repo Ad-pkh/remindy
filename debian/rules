@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_test:
+	$(MAKE) test
+
+override_dh_auto_install:
+	install -d debian/gnome-shell-extension-remindy/usr/share/gnome-shell/extensions/remindy@adarshapokharel.com.np
+	cp -a extension.js prefs.js metadata.json stylesheet.css lib icons schemas debian/gnome-shell-extension-remindy/usr/share/gnome-shell/extensions/remindy@adarshapokharel.com.np/
+	glib-compile-schemas --strict debian/gnome-shell-extension-remindy/usr/share/gnome-shell/extensions/remindy@adarshapokharel.com.np/schemas

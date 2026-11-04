@@ -1,12 +1,15 @@
 PYTHON ?= python3
 .DEFAULT_GOAL := help
-.PHONY: help build install uninstall uninstall-all test test-shell
+.PHONY: help build deb install uninstall uninstall-all test test-shell
 
 help:
-	@printf '%s\n' 'make build    Build and verify the extension ZIP' 'make install  Build and install the extension for your user' 'make uninstall  Uninstall the extension; keep saved reminders' 'make uninstall-all  Uninstall and delete reminder data and settings' 'make test     Run reminder and storage checks' 'make test-shell  Test in an isolated GNOME Shell session'
+	@printf '%s\n' 'make build    Build and verify the extension ZIP' 'make deb      Build the Ubuntu 24.04 Debian package' 'make install  Build and install the extension for your user' 'make uninstall  Uninstall the extension; keep saved reminders' 'make uninstall-all  Uninstall and delete reminder data and settings' 'make test     Run reminder and storage checks' 'make test-shell  Test in an isolated GNOME Shell session'
 
 build:
 	@$(PYTHON) scripts/build.py
+
+deb:
+	@$(PYTHON) scripts/build-deb.py
 
 install:
 	@$(PYTHON) scripts/build.py --install

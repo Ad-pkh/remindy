@@ -4,6 +4,16 @@ __pycache__/
 *.py[cod]
 *.log
 schemas/gschemas.compiled
+*.deb
+*.ddeb
+*.buildinfo
+*.changes
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/gnome-shell-extension-remindy/
+debian/gnome-shell-extension-remindy.*.debhelper
+debian/gnome-shell-extension-remindy.substvars
 
 # Local configuration and credentials
 .env
@@ -12,3 +22,5 @@ schemas/gschemas.compiled
 .aws/
 .agents/
 .codex/
+
+docs/

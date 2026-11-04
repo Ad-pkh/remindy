@@ -1,0 +1,16 @@
+Source: gnome-shell-extension-remindy
+Section: gnome
+Priority: optional
+Maintainer: Adarsha <adarsha.pkh@gmail.com>
+Build-Depends: debhelper-compat (= 13), libglib2.0-bin, gjs
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/Ad-pkh/remindy
+
+Package: gnome-shell-extension-remindy
+Architecture: all
+Depends: ${misc:Depends}, gnome-shell (>= 46~), gnome-shell (<< 47~), gjs
+Description: local reminders and timers for GNOME Shell
+ Remindy adds reminders, a countdown timer and a stopwatch to the GNOME
+ Shell panel. It can suggest reminders from copied text and display scheduled
+ reminders in the panel calendar. Reminders are stored locally.

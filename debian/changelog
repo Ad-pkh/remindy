@@ -1,0 +1,11 @@
+gnome-shell-extension-remindy (1.0.1) noble; urgency=medium
+
+  * Update the package contact address for Launchpad notifications.
+
+ -- Adarsha <adarsha.pkh@gmail.com>  Wed, 04 Nov 2026 16:47:12 +0545
+
+gnome-shell-extension-remindy (1.0.0) noble; urgency=medium
+
+  * Initial Ubuntu 24.04 package for GNOME Shell 46.
+
+ -- Adarsha <adarsha.pokharel@outlook.com>  Wed, 04 Nov 2026 00:00:00 +0545

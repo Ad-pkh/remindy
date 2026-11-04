@@ -1,121 +1,85 @@
 # Remindy
 
-A lightweight GNOME Shell extension for Linux. Keep reminders on your laptop, see them in the top-panel calendar, and use a countdown timer or stopwatch while you work.
+Remindy is a lightweight GNOME Shell extension that keeps reminders, timers, and focus sessions close at hand. Add a reminder from your top panel, see it alongside your calendar, and get notified when it is due.
 
-Remindy is currently verified on GNOME Shell 46. It can be used on distributions that provide that GNOME Shell version; it requires a GNOME Shell session.
+## Features
 
-- Create and organize local reminders, including repeating schedules and persistent due notifications.
-- Capture reminders with keyboard shortcuts or opt-in-per-message clipboard suggestions.
-- See scheduled reminders in GNOME’s calendar panel.
-- Use a countdown, stopwatch, focus sessions, and a Today view from the top panel.
+- **Reminders:** Add notes, dates, and times; edit, pin, search, complete, or snooze reminders.
+- **Repeats:** Schedule daily, weekly, weekday, monthly, or custom-day reminders.
+- **Notifications:** See persistent due reminders with sound and actions to complete or snooze.
+- **Calendar:** See scheduled reminders in the GNOME top-panel calendar.
+- **Today and focus:** Check what's coming up and start a focus timer from a reminder.
+- **Timer and stopwatch:** Keep track of time from the top panel.
+- **Quick add:** Type phrases like `Review PR in 30 min` to suggest a date and time.
+- **Clipboard suggestions:** Copy a message containing `remind` or `reminder` and review a suggested reminder before saving it.
 
-## Install or update
+## Availability
 
-Check your GNOME Shell version with `gnome-shell --version`. From the project directory, run:
+Remindy is currently verified on **GNOME Shell 46**, including Ubuntu 24.04 LTS. It requires a GNOME Shell session.
+
+Install Remindy on Ubuntu 24.04 from the [Remindy PPA](https://launchpad.net/~adarsha-pokharel/+archive/ubuntu/remindy):
+
+```sh
+sudo add-apt-repository ppa:adarsha-pokharel/remindy
+sudo apt update
+sudo apt install gnome-shell-extension-remindy
+```
+
+After installation, enable **Remindy** in the Extensions app. You may need to log out and back in first. To remove the package, run `sudo apt remove gnome-shell-extension-remindy`; your saved reminders and settings remain in your account.
+
+### Install from source
+
+With Python 3, `gnome-extensions`, and `glib-compile-schemas` installed, run this from the project directory:
 
 ```sh
 make install
 ```
 
-Log out and back in to load the installed code. If necessary, enable **Remindy** in the Extensions app. The build requires Python 3, `gnome-extensions`, and `glib-compile-schemas`.
+Log out and back in, then enable **Remindy** in the Extensions app if needed. To remove this per-user installation while keeping your reminders, run `make uninstall` from the project directory. To remove it and permanently delete saved Remindy data and settings, run `make uninstall-all`.
 
-To build the extension ZIP without installing it, run `make build`. The ZIP is created in `dist/`.
+If you switch from a per-user installation to the Ubuntu package, run `make uninstall` first so the old copy does not take precedence. Your reminders will be kept.
 
-To uninstall the extension for your user, run:
+## Getting started
 
-```sh
-make uninstall
+Click the Remindy icon in the top panel, enter a title, and choose a date and time. Add an optional note, select a repeat schedule if needed, and save. A reminder without a date acts as a to-do and does not send a notification.
+
+You can also enter supported time phrases directly into the title field:
+
+```text
+Review PR in 30 min
+Standup tomorrow 9am
+Meeting 30 Dec at 2pm
 ```
 
-This removes the installed extension but keeps your saved reminders, settings, and project directory.
+Review the suggested title and time before saving. Quick add recognizes a limited set of English patterns; clock times require AM or PM.
 
-To also permanently delete the saved reminder file and reset Remindy settings, run:
+### Clipboard suggestions
 
-```sh
-make uninstall-all
+Clipboard suggestions are enabled by default and can be turned off in **Settings → Clipboard and timers**. While your session is unlocked, Remindy reads newly copied text locally and looks for `remind` or `reminder`. For example:
+
+```text
+Remind me to review PR in 30 min
+10 am standup remind
+Remind use antigravity after 20 days at 12 pm
 ```
 
-The project directory and any unrelated files in the reminder data directory are kept. Log out and back in if the panel icon still appears.
+Remindy offers **Approve**, **Review**, or **Dismiss**; it never saves a clipboard suggestion without your action. It records the copied text in the note as the source, but cannot identify the application it came from. Check the suggested date and time: the parser supports selected English patterns, not every possible phrase.
 
-## Create and manage reminders
+## How reminders work
 
-Click the Remindy icon in the top panel. Enter a title and, optionally, a note. Choose **Today**, **Tomorrow**, or **Choose date…**, then type the hour and minute and select AM or PM. In the calendar, click a day or select **Use highlighted date**. A reminder without a date is a to-do and does not send a notification.
+Timed reminders appear as persistent GNOME notifications with **Complete** and **Snooze** actions. Due notifications use GNOME's critical priority, so they can appear over full-screen applications and bypass Do Not Disturb. Remindy checks for due reminders while the session is active and can notify you after you return from sleep or unlock; it cannot wake your laptop.
 
-Use **Complete**, **Edit**, or **Delete** on a reminder. Completed one-time reminders can be restored. **Pin** keeps an active reminder at the top. If a title or note contains an HTTP(S) address, **Open link** opens the first link.
+Scheduled reminders appear in the top-panel calendar. This is a display integration: reminders are not synchronized to GNOME Calendar or a remote calendar account.
 
-The list groups reminders by pinned, overdue, today, upcoming, no date, and completed. Use **Search titles and notes** to filter the list without changing your saved reminders; **Clear** shows the full list again. Search ignores capitalization. The panel shows the number of overdue reminders, including items hidden by search.
+Countdown and stopwatch state lasts while the extension is enabled in the current session. It resets when you log out or disable the extension.
 
-## Today and focus
+## Privacy and data
 
-The Today view at the top shows the next future scheduled reminder, the overdue count, the current focus session, and the number of reminders completed today. Snoozed reminders use their snoozed time for these counts. The completed count is based on the most recent completion recorded for each reminder, including a repeating reminder; old completions made before this feature are not available, and deleted reminders are not counted.
+Reminders are stored locally in plain text at `$XDG_DATA_HOME/remindy/reminders.json`, usually `~/.local/share/remindy/reminders.json`. If you save a clipboard suggestion, its note includes the copied text. Removing the extension normally keeps your saved data.
 
-Choose **Start focus** on an active reminder to start the configured Focus preset. The title and remaining time appear in Today, and the countdown appears in the panel. Pause or reset it under **Timer & stopwatch**. A current running or paused timer must be reset before starting another focus session. When it ends, choose **Complete** or **Keep working** on the notification. Keep working closes the notification and leaves the reminder active. If the reminder's schedule changed or it was completed while the timer ran, the notification will not complete a different occurrence.
+## Development
 
-## Quick add
-
-Set a shortcut under **Settings → Keyboard shortcut**. It opens the popup and focuses the title field. You can type a title with a supported time phrase, for example:
-
-- `Review PR in 30 min`
-- `Take a break in 2 hours`
-- `Standup tomorrow 9am`
-- `Call Alex today at 4:30pm`
-- `Meeting 30 Dec at 2pm`
-- `Meeting 2pm on 30 Dec`
-
-Press **Enter** or **Add reminder** to fill the detected title and time. Review them, then choose **Add reminder** again to save. A `remind` trigger is not required when typing directly into the app.
-
-Quick add uses a limited set of English patterns rather than general language understanding. Relative minutes and hours use `in`; calendar-day phrases such as `after 20 days at 12 pm` are also supported. Clock times require AM or PM. You can always choose a date and time manually.
-
-## Clipboard suggestions
-
-Clipboard suggestions are enabled by default. While your session is unlocked, the extension reads newly copied text locally and looks for the word **`remind`** or **`reminder`**, regardless of capitalization. A matching message offers a suggestion; it never saves a reminder automatically.
-
-Examples include:
-
-- `Remind me to review PR in 30 min`
-- `After 30 min PR review remind`
-- `Remind me to eat at 1 min`
-- `Remind me at 1 pm for meeting`
-- `10 am standup remind`
-- `Movie 10 Jan, 4pm remind`
-- `Dentist remind 15 Dec 2027 at 2:30pm`
-- `Remind renew liscence after 20 days at 12 pm`
-
-The notification shows the detected title and time. Choose **Approve** to save a complete suggestion immediately, **Review** to edit it before saving, or **Dismiss** to discard it. If the time is missing or unclear, use **Review** to complete the schedule. When reviewing while another form is open, the original draft is kept; choose **Return to draft**, or save the suggestion, to return to it. Copying unrelated text does not remove a pending suggestion.
-
-Expressions such as `after 20 days at 12 pm` use the date 20 calendar days from today and the stated time. Without a stated time, the current local time is used, rounded up to the next minute when needed. For a clock time without a date, the app suggests today if the time is still ahead, otherwise tomorrow. A date without a year uses its next occurrence. If the date or time is missing, invalid, or unclear, the app offers a draft for you to complete. The parser recognizes a limited set of English phrases; check the result before saving.
-
-The note is filled with **Source: clipboard** and the copied text. The app cannot identify which application supplied it. If you save the reminder, that note is stored locally in plain text. Disable clipboard suggestions under **Settings → Clipboard and timers**.
-
-## Notifications and repeats
-
-Timed reminders show a persistent GNOME notification banner with the reminder title, scheduled time, note, sound, and **Complete** and **Snooze 15 minutes** actions. It stays on screen until completed or snoozed; closing it without either action causes the reminder to reappear. If several reminders are due, GNOME displays their banners one at a time and keeps the others in the notification panel. Popup controls also offer 5-minute, 15-minute, and 1-hour snooze choices.
-
-The extension checks for due reminders at startup and approximately every 30 seconds while the GNOME session is active. A reminder missed during sleep, lock, or logout can notify you after you return and unlock. The extension cannot wake the laptop. Persistent due reminders use GNOME’s critical notification priority, so they can appear over full-screen applications and bypass Do Not Disturb. The extension’s desktop notification setting controls whether reminder alerts are enabled; GNOME sound settings still affect sound.
-
-The repeat button offers daily, weekly, weekdays, monthly, and custom intervals of 1–365 days. Repeats require a date and time; weekday repeats must start on a weekday. An optional end date uses `YYYY-MM-DD` and is inclusive. Monthly reminders on the 29th–31st use the last day of shorter months, then return to the original day when possible.
-
-Completing a repeating reminder advances it to its next scheduled time in the future, skipping missed occurrences. Snoozing delays the current alert without changing its repeat schedule.
-
-## GNOME calendar
-
-Active timed reminders appear in the top-bar date-menu calendar alongside existing events. Repeating reminders appear on future dates up to their optional end date. Completing or deleting a reminder removes its displayed occurrences; snoozing leaves the original calendar schedule in place. Undated reminders are not shown there.
-
-This is a GNOME Shell display integration. It does not synchronize reminders to GNOME Calendar or a remote calendar account. Edit reminders from the Remindy popup.
-
-## Timer and stopwatch
-
-Open **Timer & stopwatch** in the popup. Set a countdown in whole minutes, up to seven days, then start, pause, resume, or reset it. A finished countdown sends a desktop notification with sound. Focus, Short break, and Long break presets start a timer; adjust their durations under **Settings → Clipboard and timers**.
-
-The stopwatch can also be started, paused, resumed, and reset. Both displays appear in the top panel while running or paused; a reset hides the corresponding display, and the countdown hides when finished.
-
-Time spent asleep counts, and a finished timer alerts after the laptop wakes. Timer and stopwatch state lasts only while the extension is enabled in the current session; it resets on logout or when the extension is disabled.
-
-## Data and testing
-
-Reminders are stored in plain text at `$XDG_DATA_HOME/remindy/reminders.json`, normally `~/.local/share/remindy/reminders.json`. The extension reports load and save failures and does not automatically overwrite data it cannot read. Removing the extension does not remove this file.
-
-Run `make test` for the model, scheduling, storage, timer, and parser checks. Run `make test-shell` to exercise the interface and extension lifecycle in an isolated GNOME Shell session. The automated checks do not replace testing physical sleep and resume or everyday use on your desktop.
+Run `make test` for the automated model, scheduling, storage, timer, and parser checks. Run `make test-shell` to exercise the extension in an isolated GNOME Shell session.
 
 ## License
 
