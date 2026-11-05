@@ -1,3 +1,9 @@
+gnome-shell-extension-remindy (1.0.2) noble; urgency=medium
+
+  * Detect clock times without an explicit date in quick add.
+
+ -- Adarsha <adarsha.pkh@gmail.com>  Thu, 05 Nov 2026 15:16:44 +0545
+
 gnome-shell-extension-remindy (1.0.1) noble; urgency=medium
 
   * Update the package contact address for Launchpad notifications.
