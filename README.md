@@ -48,10 +48,11 @@ You can also enter supported time phrases directly into the title field:
 ```text
 Review PR in 30 min
 Standup tomorrow 9am
+Monkey type 3:10 pm
 Meeting 30 Dec at 2pm
 ```
 
-Review the suggested title and time before saving. Quick add recognizes a limited set of English patterns; clock times require AM or PM.
+Review the suggested title and time before saving. A time without a date means today if it is still ahead, otherwise tomorrow. Quick add recognizes a limited set of English patterns; clock times require AM or PM.
 
 ### Clipboard suggestions
 

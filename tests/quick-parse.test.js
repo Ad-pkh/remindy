@@ -10,4 +10,8 @@ assert(parseQuickReminder('Review 30 dec 2', now) === null, 'ambiguous time reje
 assert(parseQuickReminder('Review in 0 min', now) === null, 'zero rejected');
 assert(parseQuickReminder('Meeting 31 feb 2pm', now) === null, 'invalid date rejected');
 assert(parseQuickReminder('Use antigravity after 20 days at 12 pm', now)?.due === '2026-11-23 12:00', 'typed day offset and time');
+assert(parseQuickReminder('monkey type 3:10 pm', now)?.due === '2026-11-03 15:10', 'clock-only reminder today');
+assert(parseQuickReminder('monkey type 3:10 pm', now)?.title === 'monkey type', 'clock removed from title');
+assert(parseQuickReminder('monkey type 3:10 pm', new Date(2026, 10, 3, 16, 0))?.due === '2026-11-04 15:10', 'past clock moves to tomorrow');
+assert(parseQuickReminder('meeting 31 feb at 3 pm', now) === null, 'invalid date is not treated as clock-only');
 print('Quick reminder parsing checks passed');
